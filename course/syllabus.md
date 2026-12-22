@@ -30,5 +30,11 @@ We're skipping full rigid-body physics (stacking, joints) unless a game needs it
 ## Part 0, roughly
 1. A window with a heartbeat: your own game loop
 2. A triangle, and what the GPU wants from you
-3. A sprite: textures and transparency
-4. Ten thousand sprites: make it crawl, then make it fly
+3. A sprite: textures and transparency, ending with bitmap text and an on-screen FPS counter
+4. A hundred thousand sprites: make it crawl, then make it fly
+
+## Part 1, roughly
+5. Somebody else's loop: the same scene on Ebitengine
+6. Which way, and how far: vectors, by walking around
+7. Walk like you mean it: animation and facing
+8. Cut it in half: the simulation and the client part ways

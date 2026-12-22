@@ -18,6 +18,8 @@ Save it as `course/chapters/NN-slug.md`. Match the voice and size of `01-heartbe
 - Open with what they'll have on screen, or have broken, by the end.
 - Get something visible early, then let it go wrong in an interesting way. The problem should be felt before it is explained.
 - Pose problems and leave the design open. Don't dictate types, packages or interfaces. Say what must be true, not how.
+- Make every task stand out. Explain first, then a bold line starting "**Your turn:**" that says what to do, with any steps numbered beneath it. Never leave an instruction inside a paragraph of explanation. Optional extras don't need the label.
+- Where a wrong answer can look right, include a check that exposes it.
 - Give code only for boilerplate that teaches nothing, and compile it first. Anything that is the lesson, they write.
 - Introduce maths when something on screen needs it, with a picture or concrete numbers before notation.
 - End with something to play with, look at or break. Use tests only where they help the student: fiddly maths, the wire protocol, item dupes.

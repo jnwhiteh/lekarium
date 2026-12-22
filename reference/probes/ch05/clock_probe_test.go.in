@@ -1,0 +1,54 @@
+package probe
+
+import (
+	"fmt"
+	"math/rand"
+	"sort"
+	"testing"
+	"time"
+)
+
+func histogram(m map[int]int) string {
+	var ks []int
+	for k := range m {
+		ks = append(ks, k)
+	}
+	sort.Ints(ks)
+	s := ""
+	for _, k := range ks {
+		s += fmt.Sprintf(" %d:%d", k, m[k])
+	}
+	return s
+}
+
+func TestCadence(t *testing.T) {
+	r := rand.New(rand.NewSource(1))
+	for _, hz := range []float64{60, 120, 1000} {
+		for _, jitterMS := range []float64{0, 1} {
+			c := NewClock(0)
+			c.SetTPS(10)
+			frame := float64(time.Second) / hz
+			gaps := map[int]int{}
+			since, ticks, maxPer := 0, 0, 0
+			const seconds = 60
+			for i := 0; i < int(hz)*seconds; i++ {
+				j := (r.Float64()*2 - 1) * jitterMS * 1e6
+				if hz == 1000 {
+					j /= 10
+				}
+				n := c.UpdateFrame(int64(float64(i)*frame + j + 1e7))
+				since++
+				maxPer = max(maxPer, n)
+				if n > 0 {
+					if ticks > 0 {
+						gaps[since]++
+					}
+					ticks += n
+					since = 0
+				}
+			}
+			t.Logf("%4.0f Hz jitter %.0f ms: ticks=%d in %d s, most per frame=%d, frames between ticks:%s",
+				hz, jitterMS, ticks, seconds, maxPer, histogram(gaps))
+		}
+	}
+}

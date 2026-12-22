@@ -1,0 +1,18 @@
+package probe
+
+import "testing"
+
+func TestTapBetweenTicks(t *testing.T) {
+	var s InputState
+	const key = Key(1)
+	stamp := NewInputTimeFromTick(5) // events now belong to tick 5
+	s.setKeyPressed(key, stamp+1)
+	s.setKeyReleased(key, stamp+2)
+	s.setKeyPressed(key, stamp+3) // a second tap in the same gap
+	s.setKeyReleased(key, stamp+4)
+	for tick := int64(4); tick <= 6; tick++ {
+		t.Logf("tick %d: pressed=%v justPressed=%v justReleased=%v duration=%d", tick,
+			s.IsKeyPressed(key, tick), s.IsKeyJustPressed(key, tick),
+			s.IsKeyJustReleased(key, tick), s.KeyPressDuration(key, tick))
+	}
+}

@@ -71,24 +71,31 @@ Look at the loop at the bottom, because it's already the whole story. Everything
 
 Drawing a real shape in OpenGL means shaders and vertex buffers, and that's next chapter. For now, we cheat.
 
-`gl.Clear` paints the whole window one colour. But you can tell OpenGL to leave everything outside a rectangle alone: that's the *scissor test* ([`glScissor`](https://registry.khronos.org/OpenGL-Refpages/gl4/html/glScissor.xhtml), switched on and off with `gl.SCISSOR_TEST`). Clear the window in one colour, then clear a small rectangle in another, and you have a box.
+`gl.Clear` paints the whole window one colour. But you can tell OpenGL to leave everything outside a rectangle alone: that's the *scissor test* ([`glScissor`](https://registry.khronos.org/OpenGL-Refpages/gl4/html/glScissor.xhtml), switched on and off with `gl.SCISSOR_TEST`). Clear the window in one colour, then clear a small rectangle in another, and you'd have a box.
 
-Put one in the exact centre of the window.
+**Your turn: draw a box in the exact centre of the window.**
 
-Two things to discover along the way: which corner OpenGL counts from, and what it's counting. If the box isn't where you expected, don't just nudge the numbers until it looks right. Resize the window and see whether it's *still* right.
+1. Change your loop so that every frame draws the box using the scissor trick.
+2. If it isn't where you expected, don't just nudge the numbers until it looks right. Work out which corner OpenGL counts from, and what it's counting.
+3. Resize the window. Is the box *still* in the centre? If not, make it stay there.
 
 ## Make it move
 
-Send the box from the left edge to the right edge, then start it again from the left. Pick any size and speed you like. How long does one crossing take, from leaving the left edge to touching the right? A stopwatch will do, or have the program tell you.
+**Your turn: send the box from the left edge to the right edge, then start it again from the left.**
 
-Now put your program on a different computer. You don't need to buy one:
+1. Pick any size and speed you like.
+2. Let it slide off the right-hand side and disappear. It doesn't need to stop at the edge or turn round: walls come in the next section.
+3. Have the program time one crossing, from leaving the left edge to touching the right, and print it.
+4. Have it count frames too, and print how many it drew each second. That's your FPS counter for now. Putting text in the window takes more OpenGL than we have yet.
 
-- **A fast machine:** call `glfw.SwapInterval(0)` once, after `MakeContextCurrent`. This asks OpenGL not to wait for the screen between frames.
-- **A slow machine:** sleep for 60 milliseconds in every frame.
+Now put your program on a faster computer. You don't need to buy one: call `glfw.SwapInterval(0)` once, after `MakeContextCurrent`. This asks OpenGL not to wait for the screen between frames.
 
-Time the crossing on each. One of them will be too quick for your thumb, so let the program do the timing. A game that plays at a different speed on every computer isn't much use, and a shooter where a better graphics card makes you run faster is worse.
+**Your turn: make a crossing take four seconds, with and without `SwapInterval(0)`.**
 
-Change your loop so that a crossing takes four seconds on all three machines.
+1. Compare the crossing time and the frame rate each way, as your program stands.
+2. Change your loop until the crossing takes four seconds both ways, whatever the frame rate says.
+
+A game that plays at a different speed on every computer isn't much use, and a shooter where a better graphics card makes you run faster is worse.
 
 **This is a good place to stop for the night.**
 
@@ -101,15 +108,31 @@ Until now the box has had a position, and each frame you changed it. Now it need
 - Say gravity is 1800 pixels per second, per second, in the same pixels `glScissor` counts. After one second of falling, the box is moving at 1800 pixels per second. After half a second, 900.
 - When the box reaches the floor, flip its vertical velocity so it heads back up. Don't lose any speed: this is a perfect rubber box.
 
-Drop it with its bottom edge three quarters of the way up the window, moving sideways too, with the walls bouncing it back. It's oddly satisfying to watch.
+**Your turn: make the box fall and bounce.**
 
-Now the experiment. A perfect rubber box should come back to the height it was dropped from, forever. Mark where its bottom edge started, perhaps with a one-pixel line made with the same scissor trick. Leave the box bouncing for ten seconds or so on each of your three machines, and watch the line.
+1. Drop it with its bottom edge three quarters of the way up the window.
+2. Have it move sideways too, with the walls bouncing it back.
+
+It's oddly satisfying to watch. Now the experiment. A perfect rubber box should come back to the height it was dropped from, forever.
+
+You'll want three machines for this one:
+
+- **Yours:** the program as it normally runs, waiting for the screen.
+- **A fast machine:** `glfw.SwapInterval(0)`, as before.
+- **A slow machine:** normal again, but sleep for 60 milliseconds in every frame.
+
+**Your turn: find out whether it does.**
+
+1. Mark where its bottom edge started, perhaps with a one-pixel line made with the same scissor trick.
+2. Leave the box bouncing for ten seconds or so on each of the three machines, and watch the line.
 
 The machines won't all misbehave equally, and that's a clue. You fixed the speed in the last section, so what's going on?
 
 > **If your box holds the line on all three machines,** well done: your way of writing it copes with steady gravity. Try a harder force. Take away the gravity and the floor, and pull the box towards the centre of the window instead, harder the further away it is: 20 pixels per second, per second, for every pixel of distance. Let it go from near one edge, and compare where it is after ten seconds on each machine.
 
-Don't go looking for the answer yet. Get a notebook and work through three frames of falling by hand, first with big frames and then with small ones. This is your first real game-programming problem, and it has bitten a great many people who shipped games.
+Don't go looking for the answer yet. This is your first real game-programming problem, and it has bitten a great many people who shipped games.
+
+**Your turn: get a notebook and work through three frames of falling by hand,** first with big frames and then with small ones.
 
 ## The problem
 
@@ -125,11 +148,14 @@ You decide what the loop should look like. Some things to chew on:
 - What does the screen really need from the simulation?
 - Do they have to happen equally often?
 
-Sketch it on paper first. When you have something, run it on all three machines and write down where the box is after ten seconds of game time.
+**Your turn: design that loop and prove it works.**
+
+1. Sketch it on paper first, then build it.
+2. Run it on all three machines, and write down where the box is after ten seconds of game time.
 
 ## Now break it
 
-Once you're happy with your loop, be horrible to it:
+**Your turn: once you're happy with your loop, be horrible to it.**
 
 1. Freeze it: sleep for three seconds, once, halfway through. What does the box do when it wakes up? What would you *want* it to do?
 2. Grab the window's title bar and drag it around for a while.
