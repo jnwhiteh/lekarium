@@ -14,6 +14,10 @@ Newest last. Each says what we chose and why, so a later agent, or a later us, c
 - **2026-12-22: Claude changes repo files with Edit or Write, not the shell.** The guard checks those tools by exact path, but can only pattern-match shell commands: it raised a false alarm over a sentence naming a student file, and it can't see inside a saved script. We kept the guard as it is, since stricter patterns would add false alarms without closing the gap.
 - **2026-12-22: Every task gets a bold "Your turn" line.** Explanation first, then what to do, with steps numbered beneath. The student missed a task buried in a paragraph. The rule is in the lesson skill.
 - **2026-12-22: Test a chapter's key moment before writing the chapter.** Small experiments for Chapters 2 to 8 found planned moments in most of them that wouldn't have happened as described. Results are in `course/design/findings/`, with spoilers.
+- **2026-12-22: A small game comes before the split.** An invaders-style game against the computer (the student's idea) arrives in Part 1, and Parts 2 to 5 grow it towards defend-the-core. Otherwise the first game was probably more than twenty chapters away.
+- **2026-12-22: Updates are made per player from the start, and a client with no graphics keeps working.** Fog of war relies on the first; the second shows us early if the client starts reaching into the simulation. Byte encoding and the delay knob wait for Part 6, next to the tools that deal with lag.
+- **2026-12-22: Chapters come in several shapes.** "It works, then it breaks" would get repetitive, and falls flat for someone who avoids the mistake. One main problem per chapter, and at most one supporting one. The rule is in the lesson skill.
+- **2026-12-22: The big game supports a human opponent, but the computer is the default.** The student's choice. Part 5's rules must allow for an opposing side from the start, so that Parts 6 to 8 can put a person there without redesigning the game. Part 1's invaders game is only against the computer.
 
 ## Fable log
 
@@ -21,3 +25,4 @@ Each run was approved first. If this stops earning its cost, we stop.
 
 | Date | Purpose | Rough usage | Did it change anything? |
 |---|---|---|---|
+| 2026-12-22 | Big-picture review of the whole course plan: order, network foundations, pace, gaps, first showable game, chapter shape. Report, with spoilers: `design/review-syllabus.md` | About 78,000 tokens, 3 minutes, one agent | Yes. An early game in Part 1, a lighter Part 0, per-player updates from the split onwards, varied chapter shapes, and sound and behaviour trees moved. We added interface work, which it missed, and turned down its delay test at the end of every part. |

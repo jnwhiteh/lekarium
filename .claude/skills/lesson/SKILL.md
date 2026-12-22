@@ -16,7 +16,9 @@ Write one chapter for a person to enjoy. It is not a spec for an agent to follow
 Save it as `course/chapters/NN-slug.md`. Match the voice and size of `01-heartbeat.md` until the student approves a different exemplar.
 
 - Open with what they'll have on screen, or have broken, by the end.
-- Get something visible early, then let it go wrong in an interesting way. The problem should be felt before it is explained.
+- Get something visible early.
+- Choose a shape that suits the material, and don't use the same one as the previous chapter without a reason. Some shapes: it works, then goes wrong in an interesting way; build a tool the student asked for; attack your own code; read how somebody else did it; make the game better with no new ideas; a design question with no right answer.
+- Where something goes wrong, let the problem be felt before it is explained. Ask for a prediction first, so the chapter still works for someone who avoids the mistake or sees it coming. Plan one main problem and at most one supporting one; the rest are optional extras.
 - Pose problems and leave the design open. Don't dictate types, packages or interfaces. Say what must be true, not how.
 - Make every task stand out. Explain first, then a bold line starting "**Your turn:**" that says what to do, with any steps numbered beneath it. Never leave an instruction inside a paragraph of explanation. Optional extras don't need the label.
 - Where a wrong answer can look right, include a check that exposes it.
