@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"log"
 	"math"
@@ -17,6 +18,9 @@ func init() {
 }
 
 func main() {
+	slow := flag.Bool("slow", false, "run simulating a slow machine")
+	flag.Parse()
+
 	if err := glfw.Init(); err != nil {
 		log.Fatal(err)
 	}
@@ -34,8 +38,10 @@ func main() {
 	}
 	window.MakeContextCurrent()
 
-	// Fast refreshes
-	glfw.SwapInterval(0)
+	if !*slow {
+		// Fast refreshes
+		glfw.SwapInterval(0)
+	}
 
 	if err := gl.Init(); err != nil {
 		log.Fatal(err)
@@ -45,8 +51,11 @@ func main() {
 	window.SetFramebufferSizeCallback(draw)
 
 	for !window.ShouldClose() {
+		if *slow {
+			time.Sleep(time.Millisecond * 60)
+		}
 		width, height := window.GetFramebufferSize()
-		drawMoving(window, width, height)
+		drawGravity(window, width, height)
 		glfw.PollEvents()
 	}
 }
@@ -130,6 +139,127 @@ func drawMoving(window *glfw.Window, fbWidth, fbHeight int) {
 	} else {
 		offsetX = int32(math.Round(float64(maxOffset) * (1.0 - progress)))
 	}
+
+	window.SwapBuffers()
+}
+
+var boxWidth float64 = 50
+var gravity float64 = 1800  // in pixels per second
+var xVelocity float64 = 800 // pixels per second (constant)
+var xDirection float64 = 1  // moving to the right initially
+
+var yVelocity float64 = 0   // pixels per second
+var yDirection float64 = -1 // moving down
+
+var initialized = false
+var checkpoint time.Time
+
+var xPosition float64
+var yPosition float64
+
+var barX int32
+var barY int32
+
+// Drawing function for a gravity-based solution
+func drawGravity(window *glfw.Window, fbWidth, fbHeight int) {
+	if !initialized {
+		initialized = true
+
+		// Set initial positions
+		yPosition = float64(fbHeight) * 0.75
+		xPosition = float64(fbWidth) * 0.10
+
+		barX = 0
+		barY = int32(yPosition)
+
+		checkpoint = time.Now()
+	} else {
+		elapsed := time.Since(checkpoint)
+		checkpoint = time.Now()
+
+		// x-coordinates first
+		// the x-axis is constant, so we just move based on how long it's been
+		xDelta := elapsed.Seconds() * xVelocity * xDirection
+
+		switch xDirection {
+		case 1:
+			rightEdge := xPosition + xDelta + boxWidth
+			if rightEdge >= float64(fbWidth) {
+				remainder := rightEdge - float64(fbWidth)
+				xPosition = float64(fbWidth) - remainder - boxWidth
+				xDirection = -1
+			} else {
+				xPosition = xPosition + xDelta
+			}
+		case -1:
+			leftEdge := xPosition + xDelta
+			if leftEdge <= 0 {
+				xPosition = leftEdge * -1
+				xDirection = 1
+			} else {
+				xPosition = xPosition + xDelta
+			}
+		}
+
+		// y coordinates now
+
+		// velocity should increase by gravity when going down, and lessen when going up
+		yVelocity = yVelocity + ((elapsed.Seconds() * gravity) * yDirection * -1)
+		if yVelocity <= 0 {
+			yVelocity = -1 * yVelocity
+			yDirection = yDirection * -1
+		}
+
+		//yDelta := elapsed.Seconds() * float64(yVelocity) * yDirection
+		yDelta := elapsed.Seconds() * float64(yVelocity) * yDirection
+
+		switch yDirection {
+		case 1:
+			// moving up, in case we bump the top
+			topEdge := yPosition + yDelta + boxWidth
+			if topEdge >= float64(fbHeight) {
+				remainder := topEdge - float64(fbHeight)
+				yPosition = float64(fbHeight) - remainder - boxWidth
+				yDirection = yDirection * -1
+			} else {
+				yPosition = yPosition + yDelta
+			}
+		case -1:
+			// falling down
+			bottomEdge := yPosition + yDelta
+			if bottomEdge <= 0 {
+				yPosition = bottomEdge * -1
+				yDirection = yDirection * -1
+			} else {
+				yPosition = yPosition + yDelta
+			}
+		}
+		//fmt.Printf("yVelocity=%v, yDelta=%v, yDirection=%v, yPosition=%v\n", yVelocity, yDelta, yDirection, yPosition)
+	}
+
+	// update the checkpoint
+	//checkpoint = time.Now()
+
+	xOffset := int32(math.Round(xPosition))
+	yOffset := int32(math.Round(yPosition))
+
+	// Draw the background
+	gl.ClearColor(0.08, 0.09, 0.14, 1)
+	gl.Clear(gl.COLOR_BUFFER_BIT)
+
+	// Draw the box
+	gl.Enable(gl.SCISSOR_TEST)
+	gl.Scissor(xOffset, yOffset, width, width)
+	gl.ClearColor(0.08, 0.54, 0.09, 1)
+	gl.Clear(gl.COLOR_BUFFER_BIT)
+	gl.Disable(gl.SCISSOR_TEST)
+
+	// Draw the bar
+	gl.Enable(gl.SCISSOR_TEST)
+	gl.Scissor(barX, barY, int32(fbWidth), 1)
+	gl.ClearColor(0.54, 0.09, 0.09, 1)
+	gl.Clear(gl.COLOR_BUFFER_BIT)
+	gl.Disable(gl.SCISSOR_TEST)
 
 	window.SwapBuffers()
 }
