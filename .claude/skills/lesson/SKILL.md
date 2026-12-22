@@ -1,0 +1,31 @@
+---
+name: lesson
+description: Write or revise the next Lekarium course chapter. Use when the student asks for the next lesson or chapter, says they have finished one, or wants a chapter changed.
+argument-hint: "[chapter number or topic]"
+model: opus
+---
+
+Write one chapter for a person to enjoy. It is not a spec for an agent to follow.
+
+## Before writing
+1. Read `course/syllabus.md`, `course/progress.md`, `course/decisions.md`, `course/notebook.md`, `course/feedback.md` and the previous chapter.
+2. Read the student's real code. Build on the names and shapes they chose, not the ones you would have chosen.
+3. If neither the notebook nor the feedback covers the last chapter, ask how it went. One short question is enough.
+
+## The chapter
+Save it as `course/chapters/NN-slug.md`. Match the voice and size of `01-heartbeat.md` until the student approves a different exemplar.
+
+- Open with what they'll have on screen, or have broken, by the end.
+- Get something visible early, then let it go wrong in an interesting way. The problem should be felt before it is explained.
+- Pose problems and leave the design open. Don't dictate types, packages or interfaces. Say what must be true, not how.
+- Give code only for boilerplate that teaches nothing, and compile it first. Anything that is the lesson, they write.
+- Introduce maths when something on screen needs it, with a picture or concrete numbers before notation.
+- End with something to play with, look at or break. Use tests only where they help the student: fiddly maths, the wire protocol, item dupes.
+- Put known techniques, real engines and further reading after the student's own attempt, folded in a `<details>` block. Link and credit. Never copy verbatim. Check that links load.
+- Mark a natural stopping point, and keep extras clearly optional.
+- Don't put solutions or strong spoilers in the chapter.
+
+## Before handing it over
+1. Have the `reference-builder` agent solve it from the chapter text alone. Fix whatever it found unclear or wrong. Its difficulty is not the student's difficulty.
+2. Update `course/progress.md`, the syllabus if the plan moved, and the Outcome of any Open feedback this chapter acts on.
+3. Tell the student it's ready in a line or two, with no spoilers.
