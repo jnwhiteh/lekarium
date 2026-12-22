@@ -1,9 +1,9 @@
 # Progress
 
-*Last checked against the repo: 2026-12-22, at e342ac6.*
+*Last checked against the repo: 2026-12-23, at f2e223e.*
 
-**Student:** Part 0, Chapter 1, working through it now. Finished "Make it move"; just starting "Make it bounce". The notebook has no entries yet. Notes are in `course/feedback.md`; read them before revising Chapter 1 or finishing Chapter 2.
-**Their code** (last commit, ee30c62) is one file, `engine/main.go`. The box is a left edge and a width in whole framebuffer pixels, held in package variables. Its crossing is paced by elapsed time over a set duration, and it turns round at the side walls. No gravity, separate update step or frame count yet.
+**Student:** Part 0, Chapter 1, working through it now. Finished "Make it move" and built "Make it bounce"; talked through "The problem" and settled on a design: fixed-size ticks, with leftover time carried into the next frame. Not built yet; they plan to start on 2026-12-23, and will check it by comparing the box's position at tick 600 on all three machines. The notebook has no entries yet. Notes are in `course/feedback.md`; read them before revising Chapter 1 or finishing Chapter 2. `course/teacher-notes.md` has Claude's own observations: not authoritative, only input to discussing changes with the student.
+**Their code** (last commit, f2e223e) is one file, `engine/main.go`. `drawGravity` updates and draws the box together, once per frame, using the time since the last frame. Position and velocity are floats in framebuffer pixels, held in package variables, with direction kept separately. A `-slow` flag gives the slow machine; without it, `SwapInterval(0)` is on. No separate update step or frame count yet.
 **Claude:** Chapters 2 to 5, the rest of Part 0, are drafted. Design notes run up to Chapter 10. The Fable review's changes are applied; the report is `design/review-syllabus.md` (spoilers).
 
 | Chapter | Status | Notes |
@@ -28,7 +28,7 @@
 
 ## Next for Claude
 
-Nothing is outstanding while the student is in Chapter 1, unless they ask or leave feedback.
+Help with the tick loop if asked. At a good moment, talk over the questions in `course/teacher-notes.md` with the student, especially their comment that the story is thin. Don't revise chapters from those notes until they've agreed what to change.
 
 Before handing over any draft, revise it from the student's code, notebook and feedback.
 

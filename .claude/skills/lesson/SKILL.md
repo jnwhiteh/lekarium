@@ -10,7 +10,8 @@ Write one chapter for a person to enjoy. It is not a spec for an agent to follow
 ## Before writing
 1. Read `course/syllabus.md`, `course/progress.md`, `course/decisions.md`, `course/notebook.md`, `course/feedback.md` and the previous chapter.
 2. Read the student's real code. Build on the names and shapes they chose, not the ones you would have chosen.
-3. If neither the notebook nor the feedback covers the last chapter, ask how it went. One short question is enough.
+3. Read `course/teacher-notes.md`. It holds Claude's observations and isn't authoritative: raise anything relevant with the student, and agree a change with them before making it.
+4. If neither the notebook nor the feedback covers the last chapter, ask how it went. One short question is enough.
 
 ## The chapter
 Save it as `course/chapters/NN-slug.md`. Match the voice and size of `01-heartbeat.md` until the student approves a different exemplar. Don't restyle chapters after their book yet; that waits for the analysis planned in `course/progress.md`.
