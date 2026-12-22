@@ -13,7 +13,7 @@ Write one chapter for a person to enjoy. It is not a spec for an agent to follow
 3. If neither the notebook nor the feedback covers the last chapter, ask how it went. One short question is enough.
 
 ## The chapter
-Save it as `course/chapters/NN-slug.md`. Match the voice and size of `01-heartbeat.md` until the student approves a different exemplar.
+Save it as `course/chapters/NN-slug.md`. Match the voice and size of `01-heartbeat.md` until the student approves a different exemplar. Don't restyle chapters after their book yet; that waits for the analysis planned in `course/progress.md`.
 
 - Open with what they'll have on screen, or have broken, by the end.
 - Get something visible early.

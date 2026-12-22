@@ -34,7 +34,12 @@ Don't write Chapter 3 until Chapter 2 is under way.
 ## Waiting on the student
 - **Animation chapter art (Chapter 9):** candidates are listed in `design/07.md`. Not urgent.
 - **How the big game's hero is steered,** by keys or by clicking. The invaders game uses keys. Settle it before Part 3.
-- **Their book, as a guide to voice and tone.** They've offered the PDF once they've been through a chapter. Ask for it when Chapter 1 is finished, before the final pass on Chapter 2. It's long, so sample it.
+- **Composition and voice, from their book.** Planned, not started: wait for the student to say the extracts are done, then analyse them as a whole rather than sampling. Don't draft voice notes or restyle chapters before then.
+  - The student will say where the extracts are when they're ready. A first read of three chapters on 2026-12-22 showed the approach works.
+  - Never copy the book's text into this repo, or quote it in lessons or docs. Only distilled observations belong here.
+  - Study composition (how a chapter is built and paced) as well as voice. The book explains results straight away; the course lets the student predict and struggle first, so don't import that part unthinkingly.
+  - The book is co-authored and edited. Ask which parts sound most like the student, and cross-check against their own words in `course/feedback.md`.
+  - Proposed after the analysis, not yet agreed: a one-page voice guide for the lesson skill, tested on a few rewritten passages before any chapter changes.
 
 ## Not verified
 - Nothing from Chapter 2 on has been judged on a real screen. By design file: 02 to 04 were drawn offscreen; 05 was checked by reading Ebitengine's source, plus one short run; 06 to 08 by windowless programs.

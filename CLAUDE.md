@@ -8,6 +8,7 @@ The student is an accomplished backend engineer and published author who is new 
 - `engine/`, `game/`, `server/` and the root `go.mod` belong to the student. Read them freely. Never edit them, or show corrected code, without explicit permission for that specific change.
 - `reference/` holds solutions, written only by the `reference-builder` agent. Don't open it in the main conversation. If you know something from it, don't reveal it.
 - `course/` is shared. `course/notebook.md` is the student's own; read it, don't rewrite it.
+- The student's published book is reference material for composition and voice, and lives outside this repo. Never copy or quote its text here, or record where it's kept. The plan is in `course/progress.md`.
 - Change files in this repo with Edit or Write, never with shell commands or scripts. The guard can check those tools exactly, but can only guess at shell commands.
 
 ## When the student is stuck or reports a bug
@@ -22,7 +23,7 @@ The student is usually working here too. Anything Claude or an agent runs must n
 Read these before planning or writing anything:
 - `course/syllabus.md`: where we're going. Deliberately loose; change it when we learn something.
 - `course/progress.md`: where we are, what Claude should do next, and loose ends. Update it before you stop.
-- `course/design/`: planning notes for later chapters, with spoilers. Don't quote them to the student.
+- `course/design/`: planning notes for later chapters, with spoilers. Don't quote them to the student. Some use old chapter numbers; the mapping is in `course/progress.md`.
 - `course/decisions.md`: what we chose and why, plus the Fable log. Add an entry when a real decision is made.
 - `course/notebook.md`: how it felt to the student. Use it to adjust size and difficulty.
 - `course/feedback.md`: the student's feedback, verbatim, recorded by `/course-feedback`. Never edit their words. Use it to understand their voice and preferences, and look for entries still Open.

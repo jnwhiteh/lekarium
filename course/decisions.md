@@ -18,6 +18,7 @@ Newest last. Each says what we chose and why, so a later agent, or a later us, c
 - **2026-12-22: Updates are made per player from the start, and a client with no graphics keeps working.** Fog of war relies on the first; the second shows us early if the client starts reaching into the simulation. Byte encoding and the delay knob wait for Part 6, next to the tools that deal with lag.
 - **2026-12-22: Chapters come in several shapes.** "It works, then it breaks" would get repetitive, and falls flat for someone who avoids the mistake. One main problem per chapter, and at most one supporting one. The rule is in the lesson skill.
 - **2026-12-22: The big game supports a human opponent, but the computer is the default.** The student's choice. Part 5's rules must allow for an opposing side from the start, so that Parts 6 to 8 can put a person there without redesigning the game. Part 1's invaders game is only against the computer.
+- **2026-12-22: Study the student's book as a whole, later, for composition and voice.** A first read of three chapters showed it's useful, but the student would rather have a proper analysis once the extracts are done than notes from a sample. Its text stays out of this repo; only distilled observations come in.
 
 ## Fable log
 
