@@ -12,6 +12,8 @@ import (
 	"strings"
 	"unsafe"
 
+	shared "lekarium/reference/window"
+
 	"github.com/go-gl/gl/v3.3-core/gl"
 	"github.com/go-gl/glfw/v3.3/glfw"
 )
@@ -26,26 +28,11 @@ var (
 
 // Open makes the hidden context. Call the returned func before exit.
 func Open() func() {
-	glfw.InitHint(glfw.CocoaMenubar, glfw.False)
-	if err := glfw.Init(); err != nil {
-		log.Fatal(err)
-	}
-	glfw.WindowHint(glfw.Focused, glfw.False)
-	glfw.WindowHint(glfw.FocusOnShow, glfw.False)
-	glfw.WindowHint(glfw.Visible, glfw.False)
-	glfw.WindowHint(glfw.ContextVersionMajor, 3)
-	glfw.WindowHint(glfw.ContextVersionMinor, 3)
-	glfw.WindowHint(glfw.OpenGLProfile, glfw.OpenGLCoreProfile)
-	glfw.WindowHint(glfw.OpenGLForwardCompatible, glfw.True)
-	w, err := glfw.CreateWindow(960, 540, "probe", nil, nil)
+	w, err := shared.Open(960, 540, false)
 	if err != nil {
 		log.Fatal(err)
 	}
 	Win = w
-	w.MakeContextCurrent()
-	if err := gl.Init(); err != nil {
-		log.Fatal(err)
-	}
 	build()
 	return glfw.Terminate
 }
@@ -147,6 +134,11 @@ const (
 // Draw puts tex in a rectangle given in pixels, y up. vBottom is the t coordinate
 // of the bottom edge and vTop of the top edge.
 func (t *Target) Draw(tex uint32, x, y, w, h, vBottom, vTop float32, b Blend) {
+	t.DrawUV(tex, x, y, w, h, 0, vBottom, 1, vTop, b)
+}
+
+// DrawUV is Draw with the texture region given on both axes.
+func (t *Target) DrawUV(tex uint32, x, y, w, h, uLeft, vBottom, uRight, vTop float32, b Blend) {
 	gl.BindFramebuffer(gl.FRAMEBUFFER, t.fbo)
 	gl.Viewport(0, 0, int32(t.W), int32(t.H))
 	switch b {
@@ -160,8 +152,8 @@ func (t *Target) Draw(tex uint32, x, y, w, h, vBottom, vTop float32, b Blend) {
 		gl.BlendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
 	}
 	v := []float32{
-		x, y, 0, vBottom, x + w, y, 1, vBottom, x + w, y + h, 1, vTop,
-		x, y, 0, vBottom, x + w, y + h, 1, vTop, x, y + h, 0, vTop,
+		x, y, uLeft, vBottom, x + w, y, uRight, vBottom, x + w, y + h, uRight, vTop,
+		x, y, uLeft, vBottom, x + w, y + h, uRight, vTop, x, y + h, uLeft, vTop,
 	}
 	gl.UseProgram(prog)
 	gl.Uniform2f(uView, float32(t.W), float32(t.H))

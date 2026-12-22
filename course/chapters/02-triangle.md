@@ -133,7 +133,7 @@ When you want to know what a Go function expects, `go doc` is quickest: try `go 
 
 OpenGL's worst habit is silence. Get to know it now, while there's only one triangle to suspect.
 
-**Your turn: break it four ways.** Do them one at a time, put each one right again before the next, and guess what you'll see before you run it.
+**Your turn: break it four ways.** Do them one at a time, and put each one right again before the next. For each, write down what you expect, then what you see in the window and in the terminal.
 
 1. Take a semicolon out of a shader.
 2. Do that again with the `if ok == gl.FALSE` checks commented out.
@@ -142,7 +142,12 @@ OpenGL's worst habit is silence. Get to know it now, while there's only one tria
 
 When OpenGL is unhappy it writes down an error code and carries on. It only tells you if you ask, by calling `gl.GetError()`, and even then it only knows about some mistakes.
 
-**Your turn: decide how you'd like to be told, and build it.** You'll be glad of it by Chapter 4.
+**Your turn: build something that tells you when OpenGL is unhappy.**
+
+1. It should ask `gl.GetError()`, and if the answer isn't `gl.NO_ERROR`, print the code and roughly where in your program it happened. Ask at least once in every frame, after drawing, as well as after your setup. Whether it stops the program is up to you.
+2. Go back through the four breakages with it switched on. Write down which ones it catches and which it doesn't.
+
+You'll be glad of it by Chapter 5.
 
 ## Colour the corners
 
@@ -190,8 +195,9 @@ The location stays the same, so you only need to look it up once. If it comes ba
 **Your turn: spin the triangle.**
 
 1. Turn it steadily, about one full turn every four seconds. You know how to do "steadily" now.
-2. Watch it go round a few times. Get a ruler out if you like.
-3. Write down what you notice.
+2. Watch it go round a few times.
+3. Now hold it still, by setting the angle to a fixed number. Take a screenshot at 0, and another at exactly a quarter turn (π/2). Find the edge that was at the bottom at 0, and measure it in both.
+4. Write down the two lengths, and anything else you notice.
 
 **This is a good place to stop for the night.**
 

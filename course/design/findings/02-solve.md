@@ -40,3 +40,22 @@ Solvable. No compile error, no false formula, no dead link.
 - Order of reveal: nothing before "Get a ruler out" (line 189) states the stretch. Line 89 is a fair hint only. The requirement about window shapes comes after the stopping point.
 - The requirements can all hold together. A 100-pixel square at 960x540, 400x900 and 1200x300, turned in 5 degree steps: area 9940 to 10012 pixels (rasterising), corner radius 69.5 to 70.3, horizontal and vertical spread ratio 1.0000.
 - All six links returned 200, and `course/notebook.md` exists.
+
+## Final check
+
+Three rewritten passages, re-run with `reference/ch02/experiments/` and the new `reference/ch02/spin/`. Line numbers above refer to the earlier text.
+
+**Break it four ways.** Clear: what to do and what to write down. Commenting out both `if` blocks still compiles (Chapter 1's listing keeps `log` in use). Results as in the table above.
+
+**Build an error check.** Going back through the four, with a check that runs every frame:
+
+| Breakage | Caught? |
+|---|---|
+| Semicolon, shader checks in place | not by it: `log.Fatal` exits first |
+| Semicolon, checks commented out | yes, `0x502` after `UseProgram` and after `DrawArrays` |
+| No `EnableVertexAttribArray` | no |
+| Stride 12 | no |
+
+A clear answer for each. One hole: "How often it asks ... is up to you". A check that asks only after setup catches none of the four, since the only error arises in the frame loop, and the reader would conclude the tool never catches anything.
+
+**Spin, steps 2 to 4.** The edge is unambiguous (its end colours identify it after the turn). At 960x540 (1920x1080 framebuffer) it measures 959 pixels with no turn and 539 after a quarter turn (`out/spin0.png`, `spin1.png`): 16 to 9, unmissable. "after exactly a quarter turn" does not say how to get there: a screenshot cannot be timed that well while it spins, so the reader must think to set the angle by hand.

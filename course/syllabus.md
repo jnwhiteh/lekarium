@@ -1,6 +1,6 @@
 # Syllabus
 
-A direction, not a contract. Parts will grow, split and move. Chapters are written one or two ahead, against the code you really have.
+A direction, not a contract. Parts will grow, split and move. Chapters are drafted a part ahead, then adjusted to your code and feedback before you start them.
 
 | Part | What you build | What you learn on the way |
 |---|---|---|

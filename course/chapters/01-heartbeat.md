@@ -103,30 +103,42 @@ A game that plays at a different speed on every computer isn't much use, and a s
 
 Moving at a steady speed is the easy case. Let's add gravity.
 
-Until now the box has had a position, and each frame you changed it. Now it needs a velocity too. Gravity changes the velocity, and the velocity changes the position:
+In the last section you knew how long a crossing should take. A falling box has no set duration. Instead it carries a *velocity* from one frame to the next, as well as a position. Gravity changes the velocity, and the velocity changes the position.
 
-- Say gravity is 1800 pixels per second, per second, in the same pixels `glScissor` counts. After one second of falling, the box is moving at 1800 pixels per second. After half a second, 900.
-- When the box reaches the floor, flip its vertical velocity so it heads back up. Don't lose any speed: this is a perfect rubber box.
+Use a gravity of 1800 pixels per second, per second, in the same pixels `glScissor` counts. That isn't a speed. It's how much the speed changes in each second:
+
+| Time since the drop | Falling at |
+|---|---|
+| 0 seconds | 0 pixels per second |
+| half a second | 900 pixels per second |
+| 1 second | 1800 pixels per second |
+| 2 seconds, if it hasn't landed | 3600 pixels per second |
+
+There's no top speed. Gravity always pulls down, and always by the same amount, so it also slows the box on its way back up.
 
 **Your turn: make the box fall and bounce.**
 
-1. Drop it with its bottom edge three quarters of the way up the window.
-2. Have it move sideways too, with the walls bouncing it back.
+1. Start it at rest vertically, with its bottom edge three quarters of the way up the window, and let gravity take it.
+2. When it reaches the floor, reverse its vertical velocity so it heads back up. Keep all of its speed.
+3. Have it move sideways at a steady speed too, turning round at each wall. Gravity doesn't affect this part.
 
-It's oddly satisfying to watch. Now the experiment. A perfect rubber box should come back to the height it was dropped from, forever.
+It's oddly satisfying to watch.
 
-You'll want three machines for this one:
+### Does it come back to the same height?
 
-- **Yours:** the program as it normally runs, waiting for the screen.
-- **A fast machine:** `glfw.SwapInterval(0)`, as before.
-- **A slow machine:** normal again, but sleep for 60 milliseconds in every frame.
+A real ball bounces a little lower each time, because it loses energy to the air and to the floor. Yours has no air, and loses nothing when it bounces. On the way up, gravity takes away exactly the speed it added on the way down. So on paper, every bounce should peak exactly where the box was dropped, forever.
 
-**Your turn: find out whether it does.**
+**Your turn: find out whether your program agrees with the paper.**
 
-1. Mark where its bottom edge started, perhaps with a one-pixel line made with the same scissor trick.
-2. Leave the box bouncing for ten seconds or so on each of the three machines, and watch the line.
+1. Draw a thin horizontal line at the height where the box's bottom edge starts. The scissor trick will do.
+2. Run the program three ways, for about ten seconds each. They stand in for three computers of different speeds, and we'll call them your three machines:
+   - **Yours:** as it normally runs, waiting for the screen.
+   - **A fast machine:** with `glfw.SwapInterval(0)`, as before.
+   - **A slow machine:** without `SwapInterval(0)`, but with a 60 millisecond sleep in every frame.
+3. At the top of each bounce, compare the box's bottom edge with the line. Is it above, below, or on it? Does that change from one bounce to the next?
+4. Write down what you saw for each machine. You don't need to fix anything yet.
 
-The machines won't all misbehave equally, and that's a clue. You fixed the speed in the last section, so what's going on?
+Now compare your three sets of notes, with the paper and with each other. If they differ, what could be causing it?
 
 > **If your box holds the line on all three machines,** well done: your way of writing it copes with steady gravity. Try a harder force. Take away the gravity and the floor, and pull the box towards the centre of the window instead, harder the further away it is: 20 pixels per second, per second, for every pixel of distance. Let it go from near one edge, and compare where it is after ten seconds on each machine.
 

@@ -87,4 +87,57 @@ Their correction, straight afterwards:
 
 **Context:** Chapter 1, "Make it move", which they now consider finished. Their uncommitted `engine/main.go` (after 6d14db8) paces the crossing by elapsed time and also turns the box round at both edges. Before this they had asked `/ta` for a hint about pacing with a variable frame rate.
 **Our reading:** Say plainly that the box needn't stop or turn round, use only `SwapInterval(0)` in this section, and give the student a way to see the frame rate. Keep the lesson about consistent pacing.
-**Outcome:** Done: "Make it move" now says to let the box slide off the right, compares only with and without `SwapInterval(0)`, and has the program print its frames per second. The slow machine moved to "Make it bounce", whose experiment uses all three. The on-screen FPS counter is still planned for the end of Chapter 3.
+**Outcome:** Done: "Make it move" now says to let the box slide off the right, compares only with and without `SwapInterval(0)`, and has the program print its frames per second. The slow machine moved to "Make it bounce", whose experiment uses all three. The on-screen FPS counter is now planned for Chapter 4, which is all about text.
+
+## 2026-12-22 21:34 · Chapter 1: "Make it bounce" doesn't say what to build or test
+
+> I'm working on chapter 1 Make it Bounce:
+>
+> > Make it bounce
+>
+> Moving at a steady speed is the easy case. Let's add gravity.
+>
+> Until now the box has had a position, and each frame you changed it. Now it needs a velocity too. Gravity changes the velocity, and the velocity changes the position:
+>
+> • Say gravity is 1800 pixels per second, per second, in the same pixels glScissor counts. After one second of falling, the box is moving at 1800 pixels per second. After half a second, 900.
+> • When the box reaches the floor, flip its vertical velocity so it heads back up. Don't lose any speed: this is a perfect rubber box.
+>
+> Your turn: make the box fall and bounce.
+>
+> 1. Drop it with its bottom edge three quarters of the way up the window.
+> 2. Have it move sideways too, with the walls bouncing it back.
+>
+> It's oddly satisfying to watch. Now the experiment. A perfect rubber box should come back to the height it was dropped from, forever.
+>
+> You'll want three machines for this one:
+>
+> • Yours: the program as it normally runs, waiting for the screen.
+> • A fast machine: glfw.SwapInterval(0), as before.
+> • A slow machine: normal again, but sleep for 60 milliseconds in every frame.
+>
+> Your turn: find out whether it does.
+>
+> 1. Mark where its bottom edge started, perhaps with a one-pixel line made with the same scissor trick.
+> 2. Leave the box bouncing for ten seconds or so on each of the three machines, and watch the line.
+>
+> ---
+>
+> This text just doesn't make sense, I don't know if this is an editing mistake or not but this is really bad formulation of the problem. So I get that you want me to drop the box at 1800 pixels that ramps up. First when you give te 1800 first and then the 900 that's very confusing and its not clear if tehre's a terminal velocity of if you want the speed to increase progressively over time. I think that's the trick you're trying to lead me to.
+>
+> Then you say "It's oddly satisfying to watch. Now the experiment. A perfect rubber box should come back to the height it was dropped from, forever." but that's confusing based on the way gravity works.. ANd then you go into "three machines" again.
+>
+> > You'll want three machines for this one:
+>
+> • Yours: the program as it normally runs, waiting for the screen.
+> • A fast machine: glfw.SwapInterval(0), as before.
+> • A slow machine: normal again, but sleep for 60 milliseconds in every frame.
+>
+> Your turn: find out whether it does.
+>
+> ANd the text find out whether it does is ALSO confusing. It's not clear what you're asking me to build, and how you're expecting me to experiment beyond that. I'd like you to, WITHOUT GIVING AWAY THE PUNCH LINE, what you actually want me to do here. THis is way too imprecise.
+>
+> Log this as /course-feedback and then respond to my TA request, please :)
+
+**Context:** Chapter 1, "Make it bounce", just starting it. Their uncommitted `engine/main.go` (after ee30c62) has a gravity constant and an empty `drawGravity`. The passages above the `---`, and the ones repeated further down, are quoted from the chapter. The three machines were moved into this section after the 20:16 entry.
+**Our reading:** The section never says plainly that falling speed keeps building with no limit, why a perfect bounce returns to its starting height, or what to run, watch and write down. This is about precision, not difficulty.
+**Outcome:** Done: "Make it bounce" now explains gravity with a small table, says there is no top speed, lists what to build, and explains why the height should be the same. The experiment has its own heading and says what to run, compare and write down. The line saying the machines would misbehave is gone, since it gave away the result. For `/lesson`: say what to observe and record in every experiment, and define units before using them.

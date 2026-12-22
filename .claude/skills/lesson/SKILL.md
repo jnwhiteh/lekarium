@@ -21,6 +21,7 @@ Save it as `course/chapters/NN-slug.md`. Match the voice and size of `01-heartbe
 - Where something goes wrong, let the problem be felt before it is explained. Ask for a prediction first, so the chapter still works for someone who avoids the mistake or sees it coming. Plan one main problem and at most one supporting one; the rest are optional extras.
 - Pose problems and leave the design open. Don't dictate types, packages or interfaces. Say what must be true, not how.
 - Make every task stand out. Explain first, then a bold line starting "**Your turn:**" that says what to do, with any steps numbered beneath it. Never leave an instruction inside a paragraph of explanation. Optional extras don't need the label.
+- Be exact about what to build and how to experiment: what to run, what to watch, what to compare it with and what to write down. Define a unit or quantity before using it. Being exact about the task doesn't mean giving away the result.
 - Where a wrong answer can look right, include a check that exposes it.
 - Give code only for boilerplate that teaches nothing, and compile it first. Anything that is the lesson, they write.
 - Introduce maths when something on screen needs it, with a picture or concrete numbers before notation.

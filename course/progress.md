@@ -1,20 +1,24 @@
 # Progress
 
-**Student:** Part 0, Chapter 1. Finished "Make it move"; "Make it bounce" is next. Their box already turns round at the side walls. Notes are in `course/feedback.md`; read them before revising Chapter 1 or finishing Chapter 2.
-**Claude:** waiting for the student to finish Chapter 1. A draft of Chapter 2 and design notes up to Chapter 10 are done. The Fable review's changes were approved and applied on 2026-12-22 to the syllabus, design notes and lesson skill; the report is `design/review-syllabus.md` (spoilers).
+*Last checked against the repo: 2026-12-22, at e342ac6.*
+
+**Student:** Part 0, Chapter 1, working through it now. Finished "Make it move"; just starting "Make it bounce". The notebook has no entries yet. Notes are in `course/feedback.md`; read them before revising Chapter 1 or finishing Chapter 2.
+**Their code** (last commit, ee30c62) is one file, `engine/main.go`. The box is a left edge and a width in whole framebuffer pixels, held in package variables. Its crossing is paced by elapsed time over a set duration, and it turns round at the side walls. No gravity, separate update step or frame count yet.
+**Claude:** Chapters 2 to 5, the rest of Part 0, are drafted. Design notes run up to Chapter 10. The Fable review's changes are applied; the report is `design/review-syllabus.md` (spoilers).
 
 | Chapter | Status | Notes |
 |---|---|---|
-| [1. A window with a heartbeat](chapters/01-heartbeat.md) | In use | Solved by the builder, then revised from its report. Tasks since relabelled "Your turn". "Make it move" simplified from the 20:16 feedback: no walls, `SwapInterval(0)` only, printed frame count; the slow machine now arrives in "Make it bounce". The revised text hasn't been re-solved. |
-| [2. A triangle, and what the GPU wants from you](chapters/02-triangle.md) | Draft | Solved by the builder from its text. Wording changed since: task labels, the corner check, the `go doc` tip, and the builder's own points. Don't hand over until Chapter 1 is finished. |
-| 3 to 10 | Planned | Notes in `design/`, test results in `design/findings/`. Both have spoilers. |
+| [1. A window with a heartbeat](chapters/01-heartbeat.md) | In use | Solved by the builder, then revised from its report. Tasks since relabelled "Your turn". "Make it move" simplified from the 20:16 feedback: no walls, `SwapInterval(0)` only, printed frame count; the slow machine now arrives in "Make it bounce". "Make it bounce" rewritten from the 21:34 feedback to say exactly what to build and observe. The revised text hasn't been re-solved. |
+| [2. A triangle, and what the GPU wants from you](chapters/02-triangle.md) | Draft | Solved by the builder from its text. Wording changed since: task labels, the corner check, the `go doc` tip, and the builder's own points. Three experiments made more exact after the 21:34 feedback; the builder checked them, and two wording fixes followed. Don't hand over until Chapter 1 is finished. |
+| [3. A sprite](chapters/03-sprite.md), [4. Words on the screen](chapters/04-words.md), [5. A hundred thousand sprites](chapters/05-crowd.md) | Draft | Solved by the builder from their text, then revised from its report and the 21:34 feedback on precision. The revised passages were re-checked twice; only the last wording fix in Chapter 5 (a key that jumps to 100,000) came after that. Results, with spoilers, are in `design/findings/03-05-solve.md` and `findings/text.md`. Don't hand over until the chapter before is finished. |
+| 6 to 10 | Planned | Notes in `design/`, test results in `design/findings/`. Both have spoilers. |
 
 **Chapters were renumbered after the syllabus review; the design files were not.** Inside the notes and findings, chapter numbers are the old ones.
 
 | Chapter now | Notes |
 |---|---|
 | 3. A sprite | `design/03.md` |
-| 4. Words on the screen | `design/text.md` (new, untested) |
+| 4. Words on the screen | `design/text.md` |
 | 5. A hundred thousand sprites | `design/04.md` |
 | 6. Somebody else's loop | `design/05.md` |
 | 7. Which way, and how far | `design/06.md` |
@@ -24,12 +28,16 @@
 
 ## Next for Claude
 
+Nothing is outstanding while the student is in Chapter 1, unless they ask or leave feedback.
+
+Before handing over any draft, revise it from the student's code, notebook and feedback.
+
 When the student finishes Chapter 1:
 1. Read their code, notebook and feedback.
 2. Finish Chapter 2: fit it to their names and loop, adjust its size, and check the changed passages again with `reference-builder`. Then hand it over.
 3. Revise Chapter 1's box section from the 19:13 entry in `course/feedback.md`. The later entry on wall collisions is about sizing future chapters.
 
-Don't write Chapter 3 until Chapter 2 is under way.
+Don't write Part 1's chapters until we've seen how Part 0 went.
 
 ## Waiting on the student
 - **Animation chapter art (Chapter 9):** candidates are listed in `design/07.md`. Not urgent.
@@ -43,10 +51,11 @@ Don't write Chapter 3 until Chapter 2 is under way.
 
 ## Not verified
 - Nothing from Chapter 2 on has been judged on a real screen. By design file: 02 to 04 were drawn offscreen; 05 was checked by reading Ebitengine's source, plus one short run; 06 to 08 by windowless programs.
-- The text and invaders chapters are untested, and so is the sprite following the mouse in Chapter 3. Things to check are in their notes.
+- The invaders chapter is untested. Things to check are in its notes.
+- In Chapters 3 to 5, nothing that needs a real pointer, key presses or resizing has been tried.
 
 ## Loose ends
-- The student asked for an on-screen FPS counter during Chapter 1. It's now Chapter 4, ready to measure Chapter 5. They may have a title-bar version already; check their code first.
+- The student asked for an on-screen FPS counter during Chapter 1. It's now Chapter 4, ready to measure Chapter 5. As of ee30c62 their code has no counter of any kind; check again before handing over Chapter 4.
 - The TA cases in `.claude/skills/ta/cases.md` have never been run.
 - The guard has refused real writes by the builder. Its "ask" prompt has only been tested with sample calls.
 - The builder's older Chapter 1 programs still open windows that take focus. They must be updated before they're run again. There's now a shared headless window package for this in `reference/`.
