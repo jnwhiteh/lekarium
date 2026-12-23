@@ -1,15 +1,15 @@
 # Progress
 
-*Last checked against the repo: 2026-12-23, at a001d3a.*
+*Last checked against the repo: 2026-12-23, when Chapter 1's code moved to `engine/ch01`.*
 
 **Student:** Finished Part 0, Chapter 1 on 2026-12-23, and says they're done with it. Their answer to "The problem" is fixed-size ticks, with leftover time carried into the next frame. The state at tick 600 is identical on their fast and slow machines (results are in a comment in `main.go`), and Claude got the same digits running their `RunTick` with no window, assuming a 1920×1080 framebuffer. The "yours" machine isn't recorded. From "Now break it" they've reported only the freeze: the box jumps to the right place, and they suggested a budget of ticks per frame. Whether to keep or drop the ticks over budget is left for Part 6. They know the box's right wall is wrong and are leaving it, since this code will be thrown away. The notebook has no entries, and they don't plan to add any unless needed. Notes are in `course/feedback.md`; read them before revising Chapter 1 or finishing Chapter 2. `course/teacher-notes.md` has Claude's own observations: not authoritative, only input to discussing changes with the student.
-**Their code** (last commit, a001d3a) is one file, `engine/main.go`. A `GameState` struct holds position and signed velocity as floats in framebuffer pixels. `RunTick` advances it by one sixtieth of a second, and `drawGamestate` draws it separately, once per frame. The loop runs as many ticks as the elapsed time allows and carries the remainder. The freeze experiment, a three-second sleep at tick 43, is still in; the print at tick 600 is gone. The older `drawGravity` and `drawMoving` are still there, unused. A `-slow` flag gives the slow machine; without it, `SwapInterval(0)` is on, so there's no way yet to run the "yours" machine.
+**Their code** has a directory per chapter, so old attempts stay runnable without being carried along (their choice, 2026-12-23). So far that's one file, `engine/ch01/main.go`, moved unchanged from `engine/main.go`; older notes use the old path. Chapter 2 goes in `engine/ch02/`. A `GameState` struct holds position and signed velocity as floats in framebuffer pixels. `RunTick` advances it by one sixtieth of a second, and `drawGamestate` draws it separately, once per frame. The loop runs as many ticks as the elapsed time allows and carries the remainder. The freeze experiment, a three-second sleep at tick 43, is still in; the print at tick 600 is gone. The older `drawGravity` and `drawMoving` are still there, unused. A `-slow` flag gives the slow machine; without it, `SwapInterval(0)` is on, so there's no way yet to run the "yours" machine.
 **Claude:** Chapters 2 to 5, the rest of Part 0, are drafted. Design notes run up to Chapter 10. The Fable review's changes are applied; the report is `design/review-syllabus.md` (spoilers).
 
 | Chapter | Status | Notes |
 |---|---|---|
 | [1. A window with a heartbeat](chapters/01-heartbeat.md) | In use | Solved by the builder, then revised from its report. Tasks since relabelled "Your turn". "Make it move" simplified from the 20:16 feedback: no walls, `SwapInterval(0)` only, printed frame count; the slow machine now arrives in "Make it bounce". "Make it bounce" rewritten from the 21:34 feedback to say exactly what to build and observe. The revised text hasn't been re-solved. |
-| [2. A triangle, and what the GPU wants from you](chapters/02-triangle.md) | Draft | Solved by the builder from its text. Wording changed since: task labels, the corner check, the `go doc` tip, and the builder's own points. Three experiments made more exact after the 21:34 feedback; the builder checked them, and two wording fixes followed. Don't hand over until Chapter 1 is finished. |
+| [2. A triangle, and what the GPU wants from you](chapters/02-triangle.md) | Ready for the student | Fitted to their Chapter 1 program on 2026-12-23. Paper exercises now have a code route too, and the check at the end was rewritten. The builder solved it from their program and tested the new check; two wording fixes to that check came afterwards (where to park the box in step 3, and what to watch in the final run). Optional exercises unchanged, as they asked. TA notes, with spoilers, are in `design/02.md`. |
 | [3. A sprite](chapters/03-sprite.md), [4. Words on the screen](chapters/04-words.md), [5. A hundred thousand sprites](chapters/05-crowd.md) | Draft | Solved by the builder from their text, then revised from its report and the 21:34 feedback on precision. The revised passages were re-checked twice; only the last wording fix in Chapter 5 (a key that jumps to 100,000) came after that. Results, with spoilers, are in `design/findings/03-05-solve.md` and `findings/text.md`. Don't hand over until the chapter before is finished. |
 | 6 to 10 | Planned | Notes in `design/`, test results in `design/findings/`. Both have spoilers. |
 
@@ -28,19 +28,17 @@
 
 ## Next for Claude
 
-Chapter 1 is finished, so the list below is next. At a good moment, talk over the questions in `course/teacher-notes.md` with the student, especially their comment that the story is thin. Don't revise chapters from those notes until they've agreed what to change.
+The student has Chapter 2. Before handing over any draft, revise it from the student's code, notebook and feedback.
 
-Before handing over any draft, revise it from the student's code, notebook and feedback.
-
-When the student finishes Chapter 1:
-1. Read their code, notebook and feedback.
-2. Finish Chapter 2: fit it to their names and loop, adjust its size, and check the changed passages again with `reference-builder`. Then hand it over.
-3. Revise Chapter 1's box section from the 19:13 entry in `course/feedback.md`. The later entry on wall collisions is about sizing future chapters.
+1. When they finish Chapter 2, do the same for Chapter 3: read their code and feedback, fit it, and check the changed passages with `reference-builder`.
+2. Ask again about the story being thin. On 2026-12-23 they weren't sure there's one answer, and wanted to read Chapter 2 first. Its last section asks which part felt thin. The other questions in `course/teacher-notes.md` are still open; don't revise chapters from those notes until they've agreed what to change.
+3. For paper exercises, they chose to offer both routes, on paper and in code, with the TA ready to lead more. Done in Chapter 2 and the TA skill. Chapters 3 to 5 still need it.
+4. Revise Chapter 1's box section from the 19:13 entry in `course/feedback.md`. The later entry on wall collisions is about sizing future chapters.
 
 Don't write Part 1's chapters until we've seen how Part 0 went.
 
 ### Planned revisions
-Agreed with the student as something to carry into future revisions and new chapters. Not started: on 2026-12-23 they asked for no changes to the optional exercises yet, so check with them before starting.
+Agreed with the student as something to carry into future revisions and new chapters. Not started: on 2026-12-23 they asked for no changes to the optional exercises yet, and said "Not yet" again when asked about Chapter 2's. Check with them before starting.
 
 - **Optional exercises, in every chapter.** From the 2026-12-23 15:15 entry in `course/feedback.md`. Claude's proposal: offer fewer, and give each one the function or idea it needs, a first step, and what you should see when it works.
 - **Keyboard input.** Teach it before anything relies on it. Nothing in Chapters 1 to 5 explains it, yet Chapter 1 suggests keys as an optional extra, and Chapters 4 and 5 need them in their main tasks.

@@ -31,6 +31,7 @@ This student learns best in discussion.
 - Start from what they know: backend systems, and World of Warcraft addons. Restate physics and maths in those terms where it fits.
 - Ask early what they already know that resembles the problem. Don't jump to the technique for them, but help them connect it to what they know.
 - Don't reach for pen-and-paper work, such as tables to fill in or timelines to draw. It has its place, but it hasn't helped this student without a clear link to the idea behind it. If numbers matter, supply them finished or suggest a few lines of code that print them, then ask what they notice. Don't supply numbers that give away a bug.
+- When a chapter's exercise can be done on paper or in code, let them pick, and be ready to lead more than usual: take it a step at a time with them, supplying the arithmetic. The student asked for this on 2026-12-23. It covers these exercises, not finding bugs in their code.
 - When they propose an idea, say plainly whether it's in the right direction and which part is right, then ask about the next wrinkle.
 - If they slip on arithmetic or bookkeeping that isn't the point of the exercise, just correct it.
 
