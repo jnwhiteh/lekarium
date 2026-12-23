@@ -84,7 +84,7 @@ func main() {
 			for range ticks {
 				//fmt.Printf("Tick: %d\n", tickCounter)
 				if tickCounter == 43 {
-					time.Sleep(time.Second * 3)
+					//time.Sleep(time.Second * 3)
 					//fmt.Printf("Tick %d: %v\n", tickCounter, state)
 				}
 
