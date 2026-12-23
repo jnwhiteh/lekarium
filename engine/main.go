@@ -48,16 +48,106 @@ func main() {
 	}
 	log.Println("OpenGL", gl.GoStr(gl.GetString(gl.VERSION)))
 
-	window.SetFramebufferSizeCallback(draw)
+	// window.SetFramebufferSizeCallback(draw)
+
+	// 60 frames per second means we need 1 / 60 as our tick rate
+	tickRate := time.Second / 60
+	lastTick := time.Now()
+	tickCounter := 0
+
+	width, height := window.GetFramebufferSize()
+
+	// Initialize game state
+	state := &GameState{
+		gravity:   -1800,
+		tickRate:  tickRate,
+		boxWidth:  50,
+		xOffset:   float64(width) * 0.1,
+		yOffset:   float64(height) * 0.75,
+		xVelocity: 800,
+		yVelocity: 0,
+	}
 
 	for !window.ShouldClose() {
 		if *slow {
 			time.Sleep(time.Millisecond * 60)
 		}
-		width, height := window.GetFramebufferSize()
-		drawGravity(window, width, height)
+
+		elapsed := time.Since(lastTick)
+		ticks := elapsed / tickRate
+		if ticks > 0 {
+			remainder := elapsed % tickRate
+			lastTick = time.Now().Add(-remainder)
+
+			width, height := window.GetFramebufferSize()
+
+			for range ticks {
+				//fmt.Printf("Tick: %d\n", tickCounter)
+				if tickCounter == 43 {
+					time.Sleep(time.Second * 3)
+					//fmt.Printf("Tick %d: %v\n", tickCounter, state)
+				}
+
+				tickCounter = tickCounter + 1
+				state.RunTick(float64(width), float64(height))
+			}
+		}
+
+		drawGamestate(window, width, height, state)
 		glfw.PollEvents()
 	}
+}
+
+// Fast results: Tick 600: &{16666666 -1800 50 511.99968000002684 596.9998874400014 800 -899.9999639999996}
+// Slow results: Tick 600: &{16666666 -1800 50 511.99968000002684 596.9998874400014 800 -899.9999639999996}
+
+type GameState struct {
+	// gravity in framebuffer pixels per second
+	tickRate time.Duration
+	gravity  float64
+	boxWidth float64
+
+	xOffset   float64
+	yOffset   float64
+	xVelocity float64
+	yVelocity float64
+}
+
+func (s *GameState) RunTick(width float64, height float64) {
+	// capture the deltas
+	xDelta := s.xVelocity * s.tickRate.Seconds()
+	yDelta := s.yVelocity * s.tickRate.Seconds()
+
+	// compute new offsets
+	xTarget := s.xOffset + xDelta
+	yTarget := s.yOffset + yDelta
+
+	//fmt.Printf("s: %v\t xDelta = %v, yDelta = %v, xTarget = %v, yTarget = %v\n", s, xDelta, yDelta, xTarget, yTarget)
+
+	// run collision on the right and left
+	if xTarget >= width {
+		remainder := xTarget - width
+		xTarget = width - remainder
+		s.xVelocity = s.xVelocity * -1
+	} else if xTarget <= 0 {
+		remainder := 0 - xTarget
+		xTarget = remainder
+		s.xVelocity = s.xVelocity * -1
+	}
+
+	// run collision on the top and bottom (only bottom needed)
+	if yTarget <= 0 {
+		remainder := 0 - yTarget
+		yTarget = remainder
+		s.yVelocity = s.yVelocity * -1
+	}
+
+	// update the positions
+	s.xOffset = xTarget
+	s.yOffset = yTarget
+
+	// increase velocity (but needs to be in the right direction)
+	s.yVelocity += s.gravity * s.tickRate.Seconds()
 }
 
 func draw(window *glfw.Window, fbWidth, fbHeight int) {
@@ -257,6 +347,38 @@ func drawGravity(window *glfw.Window, fbWidth, fbHeight int) {
 	// Draw the bar
 	gl.Enable(gl.SCISSOR_TEST)
 	gl.Scissor(barX, barY, int32(fbWidth), 1)
+	gl.ClearColor(0.54, 0.09, 0.09, 1)
+	gl.Clear(gl.COLOR_BUFFER_BIT)
+	gl.Disable(gl.SCISSOR_TEST)
+
+	window.SwapBuffers()
+}
+
+var boxBottom int32 = 0
+
+func drawGamestate(window *glfw.Window, width, height int, state *GameState) {
+	xOffset := int32(math.Round(state.xOffset))
+	yOffset := int32(math.Round(state.yOffset))
+	boxWidth := int32(state.boxWidth)
+
+	if boxBottom == 0 {
+		boxBottom = yOffset
+	}
+
+	// Draw the background
+	gl.ClearColor(0.08, 0.09, 0.14, 1)
+	gl.Clear(gl.COLOR_BUFFER_BIT)
+
+	// Draw the box
+	gl.Enable(gl.SCISSOR_TEST)
+	gl.Scissor(xOffset, yOffset, boxWidth, boxWidth)
+	gl.ClearColor(0.08, 0.54, 0.09, 1)
+	gl.Clear(gl.COLOR_BUFFER_BIT)
+	gl.Disable(gl.SCISSOR_TEST)
+
+	// Draw the bar
+	gl.Enable(gl.SCISSOR_TEST)
+	gl.Scissor(0, boxBottom, int32(width), 1)
 	gl.ClearColor(0.54, 0.09, 0.09, 1)
 	gl.Clear(gl.COLOR_BUFFER_BIT)
 	gl.Disable(gl.SCISSOR_TEST)
