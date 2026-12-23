@@ -1,9 +1,9 @@
 # Progress
 
-*Last checked against the repo: 2026-12-23, at f2e223e.*
+*Last checked against the repo: 2026-12-23, at a001d3a.*
 
-**Student:** Part 0, Chapter 1, working through it now. Finished "Make it move" and built "Make it bounce"; talked through "The problem" and settled on a design: fixed-size ticks, with leftover time carried into the next frame. Not built yet; they plan to start on 2026-12-23, and will check it by comparing the box's position at tick 600 on all three machines. The notebook has no entries yet. Notes are in `course/feedback.md`; read them before revising Chapter 1 or finishing Chapter 2. `course/teacher-notes.md` has Claude's own observations: not authoritative, only input to discussing changes with the student.
-**Their code** (last commit, f2e223e) is one file, `engine/main.go`. `drawGravity` updates and draws the box together, once per frame, using the time since the last frame. Position and velocity are floats in framebuffer pixels, held in package variables, with direction kept separately. A `-slow` flag gives the slow machine; without it, `SwapInterval(0)` is on. No separate update step or frame count yet.
+**Student:** Finished Part 0, Chapter 1 on 2026-12-23, and says they're done with it. Their answer to "The problem" is fixed-size ticks, with leftover time carried into the next frame. The state at tick 600 is identical on their fast and slow machines (results are in a comment in `main.go`), and Claude got the same digits running their `RunTick` with no window, assuming a 1920×1080 framebuffer. The "yours" machine isn't recorded. From "Now break it" they've reported only the freeze: the box jumps to the right place, and they suggested a budget of ticks per frame. Whether to keep or drop the ticks over budget is left for Part 6. They know the box's right wall is wrong and are leaving it, since this code will be thrown away. The notebook has no entries, and they don't plan to add any unless needed. Notes are in `course/feedback.md`; read them before revising Chapter 1 or finishing Chapter 2. `course/teacher-notes.md` has Claude's own observations: not authoritative, only input to discussing changes with the student.
+**Their code** (last commit, a001d3a) is one file, `engine/main.go`. A `GameState` struct holds position and signed velocity as floats in framebuffer pixels. `RunTick` advances it by one sixtieth of a second, and `drawGamestate` draws it separately, once per frame. The loop runs as many ticks as the elapsed time allows and carries the remainder. The freeze experiment, a three-second sleep at tick 43, is still in; the print at tick 600 is gone. The older `drawGravity` and `drawMoving` are still there, unused. A `-slow` flag gives the slow machine; without it, `SwapInterval(0)` is on, so there's no way yet to run the "yours" machine.
 **Claude:** Chapters 2 to 5, the rest of Part 0, are drafted. Design notes run up to Chapter 10. The Fable review's changes are applied; the report is `design/review-syllabus.md` (spoilers).
 
 | Chapter | Status | Notes |
@@ -28,7 +28,7 @@
 
 ## Next for Claude
 
-Help with the tick loop if asked. At a good moment, talk over the questions in `course/teacher-notes.md` with the student, especially their comment that the story is thin. Don't revise chapters from those notes until they've agreed what to change.
+Chapter 1 is finished, so the list below is next. At a good moment, talk over the questions in `course/teacher-notes.md` with the student, especially their comment that the story is thin. Don't revise chapters from those notes until they've agreed what to change.
 
 Before handing over any draft, revise it from the student's code, notebook and feedback.
 
@@ -38,6 +38,12 @@ When the student finishes Chapter 1:
 3. Revise Chapter 1's box section from the 19:13 entry in `course/feedback.md`. The later entry on wall collisions is about sizing future chapters.
 
 Don't write Part 1's chapters until we've seen how Part 0 went.
+
+### Planned revisions
+Agreed with the student as something to carry into future revisions and new chapters. Not started: on 2026-12-23 they asked for no changes to the optional exercises yet, so check with them before starting.
+
+- **Optional exercises, in every chapter.** From the 2026-12-23 15:15 entry in `course/feedback.md`. Claude's proposal: offer fewer, and give each one the function or idea it needs, a first step, and what you should see when it works.
+- **Keyboard input.** Teach it before anything relies on it. Nothing in Chapters 1 to 5 explains it, yet Chapter 1 suggests keys as an optional extra, and Chapters 4 and 5 need them in their main tasks.
 
 ## Waiting on the student
 - **Animation chapter art (Chapter 9):** candidates are listed in `design/07.md`. Not urgent.

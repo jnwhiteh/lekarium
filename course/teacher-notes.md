@@ -50,3 +50,16 @@ Newest last. Keep what was observed apart from what Claude guesses.
 - Does "The problem" need a bridge that says what the experiment showed, and that the goal is agreement between machines rather than correct physics?
 - Would a restatement for people without a physics background help there, or give too much away?
 - Do later chapters lean on paper exercises in the same way? Chapters 2 and 4 each have at least one.
+
+## 2026-12-23 · Chapter 1: building the tick loop
+
+**What happened**
+- The student built the whole loop on their own, then asked about one bug, which they took for a units or precision problem with `time.Duration`. The cause was a division that should have been a multiplication.
+- Claude confirmed the units were fine and pointed at the printed `xDelta`. The student had already compared it with what they expected, so that told them nothing new.
+- Asked to compare their own sum for 13.3 with the line of code, they found it at once. They fixed the next bug, gravity pointing up, after one more pointer.
+- At the end: "That was fun!"
+- After the freeze experiment they came up with a tick budget themselves. Claude then asked what happens to "the other 170" ticks, and they didn't know what that meant. The number came from Claude's own example, and their code has no leftover ticks.
+
+**Claude's guesses**
+- When they report a wrong number, they've probably worked out the right one already. Asking for it, or starting from it, would save a round.
+- Comparing how they got the right number with what the code does worked well. This was a small sum with a clear purpose, unlike the earlier tables.

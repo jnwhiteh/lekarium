@@ -141,3 +141,15 @@ Their correction, straight afterwards:
 **Context:** Chapter 1, "Make it bounce", just starting it. Their uncommitted `engine/main.go` (after ee30c62) has a gravity constant and an empty `drawGravity`. The passages above the `---`, and the ones repeated further down, are quoted from the chapter. The three machines were moved into this section after the 20:16 entry.
 **Our reading:** The section never says plainly that falling speed keeps building with no limit, why a perfect bounce returns to its starting height, or what to run, watch and write down. This is about precision, not difficulty.
 **Outcome:** Done: "Make it bounce" now explains gravity with a small table, says there is no top speed, lists what to build, and explains why the height should be the same. The experiment has its own heading and says what to run, compare and write down. The line saying the machines would misbehave is gone, since it gave away the result. For `/lesson`: say what to observe and record in every experiment, and define units before using them.
+
+## 2026-12-23 15:15 · Chapter 1: the optional exercises need more to go on
+
+> the optional exercises here aren't super useful. I don't know how to do key input, you haven't taught me. I don't know how to smooth without the simulation doing work. I don't knnow how to give the box a trail except for finding something that doesn't wipe the screen between frames, etc. These need a few more batteries included or hints to be useful. Anyway I think I'm done here. I've given you some feedback, so I won't write anything further in the notebook unless needed. Any insights you have from your side of things?
+
+Later, when Claude offered to rework the optional exercises in Chapters 1 to 5:
+
+> Don't make changes to optional exercises yet, make a note in the development notebook so that we can built that into the revision plans and carry it forward in revisions and development.
+
+**Context:** Chapter 1, "If you're having fun", at the end of the chapter. Their tick loop works (uncommitted, on top of aaf9e25). Given through `/ta` and recorded shortly afterwards, so the time is when it was recorded.
+**Our reading:** The optional exercises name a result but not the tools needed to get there. They want hints and enough groundwork to make a start.
+**Outcome:** Open. No chapters changed, as they asked. The plan is under "Planned revisions" in `course/progress.md`.
